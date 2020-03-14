@@ -1,5 +1,5 @@
 # Getting Started
-Parse data using YAML and throw that data just about anywhere.
+Parse threat feeds and pipe anywhere.
 
 ```
 $ pip install 'csirtg-fm>=2.0a1,<3.0'
