@@ -1,3 +1,4 @@
+```yaml
 # make sure the CSIRTG_TOKEN envvar is set with your API token
 # sign up and get a FREE token at https://csirtg.io
 limit: 250
@@ -44,3 +45,4 @@ feeds:
       tags: scanner
       confidence: 4
       description: observed across multiple users feeds
+```
