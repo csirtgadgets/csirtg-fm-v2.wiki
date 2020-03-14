@@ -2,16 +2,15 @@
 Parse data using YAML and throw that data just about anywhere.
 
 ```
-$ [sudo] pip install csirtg-fm
+$ pip install 'csirtg-fm>=2.0a1,<3.0'
 $ curl https://raw.githubusercontent.com/csirtgadgets/cif-v5/master/rules/csirtg.yml > csirtg.yml
-$ csirtg-fm -r csirtg.yml -f port-scanners --format table|csv|bro
-
-+-------+----------+----------------------------+-----------------+-------+------------+---------+----------------------------------+-------+-----------+
-|  tlp  |  group   |          lasttime          |    indicator    | count | confidence |   tags  |           description            | rdata | provider  |
-+-------+----------+----------------------------+-----------------+-------+------------+---------+----------------------------------+-------+-----------+
-| white | everyone | 2017-04-12T16:22:06.00000Z |   59.27.82.202  |   1   |    9.0     | scanner | sourced from firewall logs (in.. |       | csirtg.io |
-| white | everyone | 2017-04-12T16:21:43.00000Z |  31.162.111.152 |   1   |    9.0     | scanner | sourced from firewall logs (in.. |       | csirtg.io |
-| white | everyone | 2017-04-12T16:20:29.00000Z |    5.238.33.0   |   1   |    9.0     | scanner | sourced from firewall logs (in.. |       | csirtg.io |
+$ csirtg-fm -r rules/csirtg.yml -f csirtgadgets/darknet
++-------+----------+----------------------------+-----------------+------+----------+-----+----------+---------+-------+----------------------------------+----------------------------------+------------+-----------+----------------------------------+
+|  tlp  |  group   |        reported_at         |    indicator    | risk |   asn    |  cc | first_at | last_at | count |               tags               |           description            | confidence |  provider |            reference             |
++-------+----------+----------------------------+-----------------+------+----------+-----+----------+---------+-------+----------------------------------+----------------------------------+------------+-----------+----------------------------------+
+| green | everyone | 2020-03-14T13:40:21.35835Z |  66.151.211.170 |      | 35913.0  | us  |          |         |   6   |           scanner,http           |        iptable drop logs         |    3.0     | csirtg.io | https://csirtg.io/users/csirtg.. |
+| green | everyone | 2020-03-14T13:40:21.36123Z |  78.189.207.71  |      |  9121.0  | tr  |          |         |   1   |          scanner,telnet          |        iptable drop logs         |    3.0     | csirtg.io | https://csirtg.io/users/csirtg.. |
+| green | everyone | 2020-03-14T13:40:21.36158Z |  94.102.124.175 |      | 29124.0  | ru  |          |         |   2   |          scanner,telnet          | sourced from firewall logs (in.. |    3.0     | csirtg.io | https://csirtg.io/users/csirtg.. |
 ...
 ```
 
